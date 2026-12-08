@@ -1,6 +1,13 @@
+"use client";
+
 import ProductCard from "./ProductCard";
 import SectionTitle from "./SectionTitle";
 import { featuredProducts } from "./data";
+import {
+  MotionSectionReveal,
+  MotionStaggerContainer,
+  MotionStaggerItem,
+} from "./motion";
 
 export default function FeaturedProductsSection() {
   return (
@@ -9,19 +16,24 @@ export default function FeaturedProductsSection() {
       className="bg-background-soft"
       id="featured-products"
     >
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <MotionSectionReveal className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <SectionTitle
           eyebrow="Handpicked for you"
           href="#flash-sale"
           title="Featured Products"
           titleId="featured-products-heading"
         />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <MotionStaggerContainer
+          className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+          staggerDelay={0.07}
+        >
           {featuredProducts.map((product) => (
-            <ProductCard key={product.name} product={product} />
+            <MotionStaggerItem key={product.name}>
+              <ProductCard animate product={product} />
+            </MotionStaggerItem>
           ))}
-        </div>
-      </div>
+        </MotionStaggerContainer>
+      </MotionSectionReveal>
     </section>
   );
 }

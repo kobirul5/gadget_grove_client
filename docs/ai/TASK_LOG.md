@@ -1,5 +1,11 @@
 # Task Log
 
+## 2026-12-08 — Adding Motion animations across the Homepage
+
+- Added `motion` (`motion/react`) and created homepage-scoped reusable variants, springs, `MotionConfig reducedMotion="user"`, and reveal/stagger helpers in `src/components/home/motion.tsx`.
+- Added Motion animations across `src/app/page.tsx` and all `src/components/home/` sections (`HeroSection`, `PopularCategoriesSection`, `NewTrendsSection`, `FeaturedProductsSection`, `PromoBannersSection`, `FlashSaleSection`, `TrendingNowSection`, `TopBrandProductsSection`, `SectionTitle`, `ProductCard`), including interactive hero slide transitions, draggable/arrow-controlled `NewTrendsSection` carousel, and animated `TopBrandProductsSection` brand filter tabs.
+- Scoped `Navbar`, `NavbarTools`, `CategoryNavigation`, and `Footer` animations strictly to `pathname === "/"` and kept `ProductCard` un-animated by default (`animate={false}`) so `/products` and all other non-homepage routes remain unchanged.
+
 ## 2026-11-21 — Adding the account landing page
 
 - Replaced the empty `/account` route with a responsive account page, sign-in and registration links, and shopping shortcuts.

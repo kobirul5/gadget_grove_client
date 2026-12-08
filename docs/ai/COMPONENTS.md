@@ -54,8 +54,9 @@
 
 `src/app/page.tsx` composes these sections. Shared home UI and static data:
 
-- `src/components/home/SectionTitle.tsx` renders a reusable section heading and optional link.
-- `src/components/home/ProductCard.tsx` renders compact and full product cards.
+- `src/components/home/SectionTitle.tsx` renders a reusable section heading and optional link with viewport reveal and link arrow hover motion.
+- `src/components/home/ProductCard.tsx` renders compact and full product cards, supporting an opt-in `animate` (and `isFlashSale`) mode used on the homepage while remaining static on `/products`.
+- `src/components/home/motion.tsx` provides homepage-scoped Motion (`motion/react`) variants, spring presets, `HomeMotionProvider` (`MotionConfig reducedMotion="user"`), and reusable reveal/stagger containers.
 - `src/components/home/data.ts` provides static category, brand, and sample product data plus optional filter attributes, slug generation, and the deduplicated `allProducts` lookup used by listing and details routes.
 
 ## UI primitives
