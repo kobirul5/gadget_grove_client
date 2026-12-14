@@ -24,7 +24,7 @@
 | `RevenueChart` | `src/components/admin/RevenueChart.tsx` | Accessible responsive chart for monthly local order totals. |
 | `TopCategoriesPanel` | `src/components/admin/TopCategoriesPanel.tsx` | Reusable category revenue summary with responsive progress indicators. |
 | `RecentOrdersTable` | `src/components/admin/RecentOrdersTable.tsx` | Searchable responsive table of orders saved in this browser. |
-| `AdminProductsPage`, `AdminInventoryPage` | `src/components/admin/` | Product and inventory demo pages with filters, tables, pagination, and local product/stock actions. |
+| `AdminProductsPage`, `AdminInventoryPage`, `AdminCategoriesPage`, `AdminOrdersPage`, `AdminCustomersPage` | `src/components/admin/` | Admin demo pages for products, inventory, categories, orders, and customers using browser-local stores and catalog metadata. |
 | `AdminProductEditorDialog` | `src/components/admin/AdminProductEditorDialog.tsx` | Shared local add/edit form for product details and inventory threshold. |
 | Admin product store | `src/components/admin/adminProductsStore.ts` | Shared browser-local sample catalog, stock state, and cross-tab subscription for admin pages. It is not connected to storefront or server data. |
 

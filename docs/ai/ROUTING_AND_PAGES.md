@@ -22,6 +22,9 @@ The application uses the Next.js App Router. Parenthesized route groups organize
 | `/dashboard` | `src/app/(admin)/dashboard/page.tsx` | Responsive admin shell with reusable sidebar, KPI cards, recent-order search/table, six-month revenue chart, and top categories. Orders and revenue are derived from browser-local demo orders; product count comes from the local sample catalog. |
 | `/dashboard/products` | `src/app/(admin)/dashboard/products/page.tsx` | Product management demo with search/category/stock filters, sorting, pagination, CSV export, and browser-local add/edit/delete and publish-status controls. Changes do not update the storefront or a server. |
 | `/dashboard/inventory` | `src/app/(admin)/dashboard/inventory/page.tsx` | Sample inventory summary, low-stock alerts, filters, pagination, and browser-local stock adjustment. Seed quantities and changes are not server-synced. |
+| `/dashboard/categories` | `src/app/(admin)/dashboard/categories/page.tsx` | Category overview combining catalog navigation metadata, browser-local admin product counts/stock values, and order revenue. |
+| `/dashboard/orders` | `src/app/(admin)/dashboard/orders/page.tsx` | Dedicated order summary KPIs, CSV export, and searchable orders table derived from browser-local demo orders. |
+| `/dashboard/customers` | `src/app/(admin)/dashboard/customers/page.tsx` | Searchable customer directory and KPI summary derived from browser-local checkout orders. |
 
 Storefront routes inherit `src/app/layout.tsx`, which imports `globals.css` and renders the global `Navbar` before route content and global `Footer` after it. `/dashboard` and its nested routes use the responsive admin shell without the storefront chrome. The Navbar cart panel links to `/cart`. The category mega-menu and Popular Categories links navigate to `/products` with the selected category in the query string. There are no nested route layouts. `src/app/favicon.ico` is present.
 

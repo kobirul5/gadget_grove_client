@@ -1,5 +1,10 @@
 # Task Log
 
+## 2026-12-14 — Adding dedicated Categories, Orders, and Customers admin routes
+
+- Created `/dashboard/categories`, `/dashboard/orders`, and `/dashboard/customers` route pages and corresponding components (`AdminCategoriesPage`, `AdminOrdersPage`, `AdminCustomersPage`) using existing browser-local order/product stores and catalog metadata.
+- Updated `AdminDashboardShell` sidebar links, page headings, and `isActive` state so all six sidebar items navigate to dedicated App Router routes and highlight accurately.
+
 ## 2026-12-14 — Adding collapsible sidebar toggle to AdminDashboardShell
 
 - Added a desktop collapse/expand toggle button (`PanelLeftClose` / `PanelLeftOpen`) in the `Workspace` bar of `src/components/admin/AdminDashboardShell.tsx`.

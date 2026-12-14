@@ -19,6 +19,7 @@ Status reflects the frontend source inspected for this documentation setup. A ro
 - Responsive `/dashboard` admin UI with reusable navigation shell, order-derived metrics/revenue chart/category summaries, searchable recent orders, and product count from the shared browser-local admin catalog.
 - `/dashboard/products` product administration demo with sample-catalog KPIs, search/category/stock filters, sorting, pagination, CSV export, and browser-local add/edit/delete and publish-status controls.
 - `/dashboard/inventory` inventory demo with sample stock alerts, category/status filters, pagination, and browser-local stock adjustment and alert acknowledgement.
+- `/dashboard/categories`, `/dashboard/orders`, and `/dashboard/customers` admin views backed by local catalog metadata and browser-local orders.
 - Home page sections implemented as separate components under `src/components/home/`.
 - Branded global footer with links to existing frontend routes and home-page sections.
 
