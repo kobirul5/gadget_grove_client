@@ -1,5 +1,10 @@
 # Task Log
 
+## 2026-12-14 — Adding collapsible sidebar toggle to AdminDashboardShell
+
+- Added a desktop collapse/expand toggle button (`PanelLeftClose` / `PanelLeftOpen`) in the `Workspace` bar of `src/components/admin/AdminDashboardShell.tsx`.
+- Added smooth width (`md:w-64` ↔ `md:w-20`) and main-content margin (`md:ml-64` ↔ `md:ml-20`) transitions, centered icon-only collapsed alignment, and animated Motion hover/focus tooltips (`SidebarTooltip`) while preserving the expanded state as default and mobile drawer behavior.
+
 ## 2026-12-14 — Switching primary font to Inter
 
 - Configured `Inter` from `next/font/google` (`--font-inter`, `display: "swap"`, `latin` subset) in `src/app/layout.tsx`, retaining `Geist_Mono` for monospace text.

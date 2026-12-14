@@ -18,7 +18,7 @@
 
 | Component | Location | Responsibility |
 |---|---|---|
-| `AdminDashboardShell` | `src/components/admin/AdminDashboardShell.tsx` | Responsive admin sidebar and header with mobile navigation and theme control. |
+| `AdminDashboardShell` | `src/components/admin/AdminDashboardShell.tsx` | Responsive admin sidebar and header with mobile navigation, desktop collapse/expand icon-only mode with hover/focus tooltips, and theme control. |
 | `AdminDashboard` | `src/components/admin/AdminDashboard.tsx` | Derives revenue, order, customer, monthly-revenue, and category summaries from browser-local orders and product count from the shared admin catalog. |
 | `DashboardStatCard` | `src/components/admin/DashboardStatCard.tsx` | Reusable label/value/description KPI card with an icon. |
 | `RevenueChart` | `src/components/admin/RevenueChart.tsx` | Accessible responsive chart for monthly local order totals. |
