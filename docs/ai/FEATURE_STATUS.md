@@ -5,7 +5,7 @@ Status reflects the frontend source inspected for this documentation setup. A ro
 ## Present
 
 - Next.js App Router application with root layout and global styles.
-- Responsive Gadget Grove navigation with storefront section links, a Sign in link, theme-token colors, and Geist fonts.
+- Responsive Gadget Grove navigation with storefront section links, a Sign in link, theme-token colors, and Inter / Geist Mono fonts.
 - Navbar product search with local-catalog suggestions, a cart panel backed by browser `localStorage` with a link to `/cart`, and a favorites empty-state panel.
 - Accessible Navbar light/dark theme toggle with saved preference and system-theme default.
 - Visitable authentication screens at `/login`, `/register`, `/forgot-password`, `/verify-otp`, and `/reset-password`; registration and recovery screens support browser-side validation and client-side demo navigation.

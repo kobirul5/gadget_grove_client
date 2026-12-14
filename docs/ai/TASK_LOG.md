@@ -1,5 +1,11 @@
 # Task Log
 
+## 2026-12-14 — Switching primary font to Inter
+
+- Configured `Inter` from `next/font/google` (`--font-inter`, `display: "swap"`, `latin` subset) in `src/app/layout.tsx`, retaining `Geist_Mono` for monospace text.
+- Mapped `--font-sans` (and `--font-heading`) to `var(--font-inter)` in `src/app/globals.css`.
+- Updated `UI_DESIGN_SYSTEM.md`, `FRONTEND_ARCHITECTURE.md`, `FEATURE_STATUS.md`, and `DECISIONS.md` to reflect the Inter configuration.
+
 ## 2026-12-08 — Adding Motion animations across the Homepage
 
 - Added `motion` (`motion/react`) and created homepage-scoped reusable variants, springs, `MotionConfig reducedMotion="user"`, and reveal/stagger helpers in `src/components/home/motion.tsx`.

@@ -116,7 +116,7 @@ The root declares `color-scheme: light`, `.dark` declares `color-scheme: dark`, 
 
 ## Typography, spacing, and responsive behavior
 
-- Keep the existing Geist and Geist Mono fonts configured through `next/font/google` and `--font-geist-sans` / `--font-geist-mono`.
+- Keep the Inter and Geist Mono fonts configured through `next/font/google` and `--font-inter` / `--font-geist-mono`.
 - Maintain a clear heading hierarchy. Product titles must remain readable, prices easy to identify, and secondary information visually subordinate.
 - Avoid unnecessary font variations. No separate project type scale is currently defined.
 - Use existing Tailwind spacing and responsive utilities consistently; no project-specific spacing scale or custom breakpoints have been found.
@@ -159,4 +159,4 @@ Before implementing or changing UI:
 - Tailwind uses CSS-first `@theme inline` and `@custom-variant` directives; no `tailwind.config.*` file was found.
 - `components.json` specifies shadcn `base-nova`, a neutral base color, CSS variables, Lucide icons, and `src/app/globals.css`.
 - The approved brand and semantic color tokens are defined as hex values in light and dark rules. Chart tokens retain their existing OKLCH values. Radius tokens derive `sm` through `4xl` from `--radius: 0.625rem`.
-- The root layout loads Geist and Geist Mono. Shared site components should use semantic theme tokens rather than literal palette colors.
+- The root layout loads Inter and Geist Mono. Shared site components should use semantic theme tokens rather than literal palette colors.

@@ -17,7 +17,7 @@ No route handlers, middleware, or general frontend service/data layer were found
 
 ## Layout and rendering
 
-`src/app/layout.tsx` is the root layout. It imports global CSS, loads Geist and Geist Mono through `next/font/google`, sets the document language to English, and wraps route content with the shared cart provider and `AppChrome`. `AppChrome` renders the shared `Navbar` and `Footer` on storefront routes and leaves `/dashboard` to its admin shell. A small inline head script applies a saved light/dark preference before paint, or selects the system preference when none is saved.
+`src/app/layout.tsx` is the root layout. It imports global CSS, loads Inter and Geist Mono through `next/font/google`, sets the document language to English, and wraps route content with the shared cart provider and `AppChrome`. `AppChrome` renders the shared `Navbar` and `Footer` on storefront routes and leaves `/dashboard` to its admin shell. A small inline head script applies a saved light/dark preference before paint, or selects the system preference when none is saved.
 
 The root `src/app/page.tsx` composes the home-page section components in display order. Section markup is kept under `src/components/home/`; static sample product and category content is centralized in `src/components/home/data.ts`.
 
