@@ -20,12 +20,12 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ThemeToggle from "@/components/shared/navbar/ThemeToggle";
 
 const navigation = [
-  { label: "Dashboard", href: "/dashboard#overview", icon: LayoutDashboard },
+  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Products", href: "/dashboard/products", icon: Boxes },
   { label: "Inventory", href: "/dashboard/inventory", icon: ClipboardList },
-  { label: "Categories", href: "/dashboard#categories", icon: Tags },
-  { label: "Orders", href: "/dashboard#orders", icon: PackageSearch },
-  { label: "Customers", href: "/dashboard#customers", icon: UsersRound },
+  { label: "Categories", href: "/dashboard/categories", icon: Tags },
+  { label: "Orders", href: "/dashboard/orders", icon: PackageSearch },
+  { label: "Customers", href: "/dashboard/customers", icon: UsersRound },
 ];
 
 const pageHeadings: Record<string, { title: string; subtitle: string }> = {
@@ -37,6 +37,18 @@ const pageHeadings: Record<string, { title: string; subtitle: string }> = {
   "/dashboard/inventory": {
     title: "Inventory",
     subtitle: "Track stock and low inventory",
+  },
+  "/dashboard/categories": {
+    title: "Categories",
+    subtitle: "Browse storefront category coverage",
+  },
+  "/dashboard/orders": {
+    title: "Orders",
+    subtitle: "Review locally saved checkout orders",
+  },
+  "/dashboard/customers": {
+    title: "Customers",
+    subtitle: "View customers from saved orders",
   },
 };
 
@@ -235,11 +247,7 @@ export default function AdminDashboardShell({
         <nav aria-label="Dashboard navigation" className="flex-1 px-3 py-4">
           <ul className="space-y-1">
             {navigation.map(({ label, href, icon: Icon }) => {
-              const isActive =
-                (label === "Dashboard" && pathname === "/dashboard") ||
-                (label === "Products" && pathname === "/dashboard/products") ||
-                (label === "Inventory" &&
-                  pathname === "/dashboard/inventory");
+              const isActive = pathname === href;
 
               return (
                 <li
