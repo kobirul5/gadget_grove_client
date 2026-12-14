@@ -10,10 +10,13 @@ import {
   LayoutDashboard,
   Menu,
   PackageSearch,
+  PanelLeftClose,
+  PanelLeftOpen,
   Tags,
   UsersRound,
   X,
 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ThemeToggle from "@/components/shared/navbar/ThemeToggle";
 
 const navigation = [
@@ -37,6 +40,44 @@ const pageHeadings: Record<string, { title: string; subtitle: string }> = {
   },
 };
 
+// Preserves expanded default on fresh load while keeping toggle state across dashboard route switches.
+let persistedSidebarCollapsed = false;
+
+function SidebarTooltip({
+  label,
+  visible,
+}: {
+  label: string;
+  visible: boolean;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <AnimatePresence>
+      {visible ? (
+        <motion.span
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          className="pointer-events-none absolute top-1/2 left-full z-[60] ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-text-primary shadow-lg shadow-primary/10 md:block"
+          exit={
+            shouldReduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, x: -4, scale: 0.96 }
+          }
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, x: -4, scale: 0.96 }
+          }
+          role="tooltip"
+          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {label}
+        </motion.span>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
 export default function AdminDashboardShell({
   children,
 }: {
@@ -44,10 +85,23 @@ export default function AdminDashboardShell({
 }) {
   const pathname = usePathname();
   const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(
+    () => persistedSidebarCollapsed,
+  );
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const heading = pageHeadings[pathname] ?? pageHeadings["/dashboard"];
 
   function closeNavigation() {
     setIsMobileNavigationOpen(false);
+  }
+
+  function toggleSidebarCollapse() {
+    setHoveredItem(null);
+    setIsCollapsed((previous) => {
+      const next = !previous;
+      persistedSidebarCollapsed = next;
+      return next;
+    });
   }
 
   return (
@@ -63,30 +117,61 @@ export default function AdminDashboardShell({
 
       <aside
         aria-label="Dashboard sidebar"
-        className={`fixed inset-y-0 left-0 z-50 w-64 flex-col border-r border-border bg-surface transition-transform ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 flex-col border-r border-border bg-surface transition-[width,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          isCollapsed ? "md:w-20" : "md:w-64"
+        } ${
           isMobileNavigationOpen
             ? "flex translate-x-0"
             : "hidden -translate-x-full md:flex md:translate-x-0"
         }`}
       >
-        <div className="flex min-h-16 items-center justify-between border-b border-border px-5">
-          <Link
-            aria-label="Gadget Grove dashboard home"
-            className="inline-flex items-center gap-2 rounded-lg text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            href="/dashboard"
-            onClick={closeNavigation}
+        <div
+          className={`flex min-h-16 items-center border-b border-border transition-[padding] duration-300 ${
+            isCollapsed ? "justify-between px-5 md:justify-center md:px-3" : "justify-between px-5"
+          }`}
+        >
+          <div
+            className="relative flex items-center"
+            onBlur={() =>
+              setHoveredItem((current) => (current === "brand" ? null : current))
+            }
+            onFocus={() => {
+              if (isCollapsed) setHoveredItem("brand");
+            }}
+            onMouseEnter={() => {
+              if (isCollapsed) setHoveredItem("brand");
+            }}
+            onMouseLeave={() =>
+              setHoveredItem((current) => (current === "brand" ? null : current))
+            }
           >
-            <Image
-              alt=""
-              className="size-9 rounded-xl bg-surface p-0.5 object-contain ring-1 ring-border"
-              height={1280}
-              src="/logo.png"
-              width={1280}
+            <Link
+              aria-label="Gadget Grove dashboard home"
+              className="inline-flex items-center gap-2 rounded-lg text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              href="/dashboard"
+              onClick={closeNavigation}
+            >
+              <Image
+                alt=""
+                className="size-9 shrink-0 rounded-xl bg-surface p-0.5 object-contain ring-1 ring-border"
+                height={1280}
+                src="/logo.png"
+                width={1280}
+              />
+              <span
+                className={`whitespace-nowrap transition-opacity duration-200 ${
+                  isCollapsed ? "md:hidden" : "inline"
+                }`}
+              >
+                Gadget <span className="text-primary">Grove</span>
+              </span>
+            </Link>
+            <SidebarTooltip
+              label="Gadget Grove"
+              visible={isCollapsed && hoveredItem === "brand"}
             />
-            <span>
-              Gadget <span className="text-primary">Grove</span>
-            </span>
-          </Link>
+          </div>
+
           <button
             aria-label="Close dashboard navigation"
             className="grid size-9 place-items-center rounded-lg text-text-secondary hover:bg-surface-secondary md:hidden"
@@ -97,10 +182,54 @@ export default function AdminDashboardShell({
           </button>
         </div>
 
-        <div className="border-b border-border px-4 py-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">
+        <div
+          className={`flex min-h-12 items-center border-b border-border transition-[padding] duration-300 ${
+            isCollapsed
+              ? "justify-between px-4 py-2.5 md:justify-center md:px-2"
+              : "justify-between px-4 py-2.5"
+          }`}
+        >
+          <p
+            className={`text-xs font-semibold uppercase tracking-wide text-text-secondary ${
+              isCollapsed ? "md:hidden" : ""
+            }`}
+          >
             Workspace
           </p>
+
+          <div
+            className="relative hidden md:block"
+            onBlur={() =>
+              setHoveredItem((current) => (current === "toggle" ? null : current))
+            }
+            onFocus={() => {
+              if (isCollapsed) setHoveredItem("toggle");
+            }}
+            onMouseEnter={() => {
+              if (isCollapsed) setHoveredItem("toggle");
+            }}
+            onMouseLeave={() =>
+              setHoveredItem((current) => (current === "toggle" ? null : current))
+            }
+          >
+            <button
+              aria-expanded={!isCollapsed}
+              aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className="grid size-8 place-items-center rounded-lg border border-border bg-background text-text-secondary transition-colors hover:border-primary/40 hover:bg-surface-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              onClick={toggleSidebarCollapse}
+              type="button"
+            >
+              {isCollapsed ? (
+                <PanelLeftOpen aria-hidden="true" className="size-4" />
+              ) : (
+                <PanelLeftClose aria-hidden="true" className="size-4" />
+              )}
+            </button>
+            <SidebarTooltip
+              label="Expand sidebar"
+              visible={isCollapsed && hoveredItem === "toggle"}
+            />
+          </div>
         </div>
 
         <nav aria-label="Dashboard navigation" className="flex-1 px-3 py-4">
@@ -113,10 +242,30 @@ export default function AdminDashboardShell({
                   pathname === "/dashboard/inventory");
 
               return (
-                <li key={label}>
+                <li
+                  className="relative"
+                  key={label}
+                  onBlur={() =>
+                    setHoveredItem((current) => (current === label ? null : current))
+                  }
+                  onFocus={() => {
+                    if (isCollapsed) setHoveredItem(label);
+                  }}
+                  onMouseEnter={() => {
+                    if (isCollapsed) setHoveredItem(label);
+                  }}
+                  onMouseLeave={() =>
+                    setHoveredItem((current) => (current === label ? null : current))
+                  }
+                >
                   <Link
                     aria-current={isActive ? "page" : undefined}
-                    className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    aria-label={isCollapsed ? label : undefined}
+                    className={`flex min-h-11 items-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      isCollapsed
+                        ? "gap-3 px-3 md:justify-center md:gap-0 md:px-0"
+                        : "gap-3 px-3"
+                    } ${
                       isActive
                         ? "bg-primary text-primary-foreground"
                         : "text-text-secondary hover:bg-surface-secondary hover:text-text-primary"
@@ -125,8 +274,16 @@ export default function AdminDashboardShell({
                     onClick={closeNavigation}
                   >
                     <Icon aria-hidden="true" className="size-4 shrink-0" />
-                    {label}
+                    <span
+                      className={`truncate ${isCollapsed ? "md:hidden" : ""}`}
+                    >
+                      {label}
+                    </span>
                   </Link>
+                  <SidebarTooltip
+                    label={label}
+                    visible={isCollapsed && hoveredItem === label}
+                  />
                 </li>
               );
             })}
@@ -134,14 +291,43 @@ export default function AdminDashboardShell({
         </nav>
 
         <div className="border-t border-border p-4">
-          <div className="flex items-center gap-3 rounded-xl bg-surface-secondary p-3">
-            <span
-              aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary"
+          <div
+            className={`flex items-center rounded-xl bg-surface-secondary transition-[padding] duration-300 ${
+              isCollapsed
+                ? "gap-3 p-3 md:flex-col md:justify-center md:gap-2.5 md:p-2"
+                : "gap-3 p-3"
+            }`}
+          >
+            <div
+              className="relative"
+              onBlur={() =>
+                setHoveredItem((current) => (current === "admin" ? null : current))
+              }
+              onFocus={() => {
+                if (isCollapsed) setHoveredItem("admin");
+              }}
+              onMouseEnter={() => {
+                if (isCollapsed) setHoveredItem("admin");
+              }}
+              onMouseLeave={() =>
+                setHoveredItem((current) => (current === "admin" ? null : current))
+              }
             >
-              A
-            </span>
-            <span className="min-w-0 flex-1">
+              <span
+                aria-hidden="true"
+                className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary"
+              >
+                A
+              </span>
+              <SidebarTooltip
+                label="Store admin"
+                visible={isCollapsed && hoveredItem === "admin"}
+              />
+            </div>
+
+            <span
+              className={`min-w-0 flex-1 ${isCollapsed ? "md:hidden" : ""}`}
+            >
               <span className="block truncate text-sm font-semibold">
                 Store admin
               </span>
@@ -149,12 +335,37 @@ export default function AdminDashboardShell({
                 Local dashboard
               </span>
             </span>
-            <ThemeToggle />
+
+            <div
+              className="relative"
+              onBlur={() =>
+                setHoveredItem((current) => (current === "theme" ? null : current))
+              }
+              onFocus={() => {
+                if (isCollapsed) setHoveredItem("theme");
+              }}
+              onMouseEnter={() => {
+                if (isCollapsed) setHoveredItem("theme");
+              }}
+              onMouseLeave={() =>
+                setHoveredItem((current) => (current === "theme" ? null : current))
+              }
+            >
+              <ThemeToggle />
+              <SidebarTooltip
+                label="Toggle theme"
+                visible={isCollapsed && hoveredItem === "theme"}
+              />
+            </div>
           </div>
         </div>
       </aside>
 
-      <div className="min-w-0 md:ml-64">
+      <div
+        className={`min-w-0 transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          isCollapsed ? "md:ml-20" : "md:ml-64"
+        }`}
+      >
         <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
