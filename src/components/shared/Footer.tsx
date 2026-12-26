@@ -146,7 +146,7 @@ function PromiseHighlightCard({
 
   const cardLink = (
     <Link
-      className="group flex items-start gap-3.5 rounded-2xl border border-footer-foreground/10 bg-footer-foreground/[0.04] p-4 transition-colors hover:border-primary/40 hover:bg-footer-foreground/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group flex items-start gap-3.5 rounded-2xl border border-footer-foreground/10 bg-footer-foreground/4 p-4 transition-colors hover:border-primary/40 hover:bg-footer-foreground/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       href={href}
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
@@ -338,7 +338,7 @@ export default function Footer() {
           >
             <p>Gadget Grove. Made for the curious.</p>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-footer-foreground/12 bg-footer-foreground/[0.04] px-3 py-1 text-[11px] font-medium text-footer-foreground/75">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-footer-foreground/12 bg-footer-foreground/4 px-3 py-1 text-[11px] font-medium text-footer-foreground/75">
                 <Sparkles aria-hidden="true" className="size-3 text-primary" />
                 Cash on delivery
               </span>
@@ -352,7 +352,7 @@ export default function Footer() {
           <div className="flex flex-col gap-4 pt-6 text-xs text-footer-foreground/60 sm:flex-row sm:items-center sm:justify-between">
             <p>Gadget Grove. Made for the curious.</p>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-footer-foreground/12 bg-footer-foreground/[0.04] px-3 py-1 text-[11px] font-medium text-footer-foreground/75">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-footer-foreground/12 bg-footer-foreground/4 px-3 py-1 text-[11px] font-medium text-footer-foreground/75">
                 <Sparkles aria-hidden="true" className="size-3 text-primary" />
                 Cash on delivery
               </span>
