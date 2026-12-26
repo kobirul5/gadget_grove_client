@@ -1,5 +1,11 @@
 # Task Log
 
+## 2026-12-26 — Redesigning the storefront Footer
+
+- Redesigned `src/components/shared/Footer.tsx` using approved `--footer`, `--footer-foreground`, and `--primary` tokens across both light and dark themes.
+- Added a top 3-card service promise strip (`Careful delivery`, `Genuine products`, `Here to help`), brand CTAs (`Browse catalog`, `Get to know the Grove`), structured `Explore`, `The Grove promise`, and `Account` link columns over existing storefront routes, and a bottom cash-on-delivery badge bar.
+- Eliminated duplicate JSX between homepage and non-homepage renders while preserving homepage-scoped Motion reveal and hover transitions.
+
 ## 2026-12-14 — Adding dedicated Categories, Orders, and Customers admin routes
 
 - Created `/dashboard/categories`, `/dashboard/orders`, and `/dashboard/customers` route pages and corresponding components (`AdminCategoriesPage`, `AdminOrdersPage`, `AdminCustomersPage`) using existing browser-local order/product stores and catalog metadata.

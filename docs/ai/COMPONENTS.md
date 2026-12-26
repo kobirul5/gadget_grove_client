@@ -12,7 +12,7 @@
 | `CategoryNavigation` | `src/components/shared/navbar/CategoryNavigation.tsx` | Accessible, responsive category mega-menu backed by shared catalog category metadata. Category and subcategory links, including “View All,” open the matching `/products` listing. |
 | `NavbarTools` | `src/components/shared/navbar/NavbarTools.tsx` | Client-side search over the local sample catalog with matching product suggestions, plus the saved-cart and favorites panels. |
 | `ThemeToggle` | `src/components/shared/navbar/ThemeToggle.tsx` | Accessible light/dark theme toggle used by the Navbar. Applies the corresponding root class and saves the selection in local storage. |
-| `Footer` | `src/components/shared/Footer.tsx` | Gadget Grove brand footer with shop/account links and service highlights. Rendered on storefront routes by `AppChrome`. |
+| `Footer` | `src/components/shared/Footer.tsx` | Redesigned Gadget Grove brand footer with top promise highlight cards, brand CTAs, structured Explore/The Grove promise/Account navigation columns, and homepage-scoped Motion reveal animations. Rendered on storefront routes by `AppChrome`. |
 
 ## Admin dashboard components
 
